@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clearstage: tidy your Mac before you share your screen</title>
+<meta name="description" content="Clearstage shows what it will change, sets your window on a clean desktop, and puts your whole workspace back when you finish. Free and open source for macOS 14 and later.">
+<meta name="theme-color" content="#FAF8F4">
+<meta property="og:title" content="Clearstage: tidy your Mac before you share your screen">
+<meta property="og:description" content="See the plan, press Prepare, present, press Restore.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://clearstage-mac.vercel.app/">
+<meta property="og:image" content="https://clearstage-mac.vercel.app/assets/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Clearstage showing its plan before a screen share">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://clearstage-mac.vercel.app/">
+<link rel="icon" href="assets/icon-256.png">
+<link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/planner.webp" as="image">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><symbol id="mark" viewBox="0 0 24 24"><path d="M14.4 3.5H6.6A3.9 3.9 0 0 0 2.7 7.4v9.2a3.9 3.9 0 0 0 3.9 3.9h7.8" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><rect class="mark-w" x="7.4" y="7.6" width="14" height="8.8" rx="2.2"/></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="#" aria-label="Clearstage, top of page"><svg width="26" height="26" aria-hidden="true"><use href="#mark"/></svg>Clearstage</a>
+  <nav aria-label="Page"><a href="#how">How it works</a><a href="#scenes">Scenes</a><a href="#checks">What it checks</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a></nav>
+  <a class="btn small" href="#download">Download</a>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="h1">
+  <div class="hero-copy">
+    <h1 id="h1">Share your screen, not your whole desktop.</h1>
+    <div class="hero-side">
+      <p>Clearstage sets your window on a clean desktop before you present. Press Restore and your workspace goes back to how it was.</p>
+      <p class="cta"><a class="btn" href="#download">Download for Mac</a><span>Free early alpha. macOS 14 or later.</span></p>
+    </div>
+  </div>
+
+  <div class="demo" id="demo" data-step="0">
+    <div class="track">
+      <ol>
+        <li><button type="button" data-go="0"><b>Before</b><span>Everything is showing.</span></button></li>
+        <li><button type="button" data-go="1"><b>Choose</b><span>Pick the window to present.</span></button></li>
+        <li><button type="button" data-go="2"><b>Prepare</b><span>The rest steps aside.</span></button></li>
+        <li><button type="button" data-go="3"><b>Restore</b><span>All of it comes back.</span></button></li>
+      </ol>
+      <p class="sr" aria-live="polite" id="said"></p>
+    </div>
+    <div class="screen" role="group" aria-label="Interactive demonstration of a Mac desktop">
+      <img class="wall" src="assets/desktop.webp" width="1960" height="1275" alt="" fetchpriority="high">
+      <div class="backdrop" aria-hidden="true"></div>
+      <div class="mat" aria-hidden="true"></div>
+      <div class="w w-ledger" style="--i:0"><img src="assets/ledger.webp" alt="A household budget" width="1040" height="660"></div>
+      <div class="w w-jotter" style="--i:1"><img src="assets/jotter.webp" alt="Private notes" width="660" height="600"></div>
+      <div class="w w-postbox" style="--i:2"><img src="assets/postbox.webp" alt="A personal inbox" width="840" height="760"></div>
+      <div class="w w-planner"><img src="assets/planner.webp" alt="A project roadmap, the window being presented" width="1600" height="1060"></div>
+      <div class="w w-banter" style="--i:3"><img src="assets/banter.webp" alt="A private chat" width="600" height="800"></div>
+      <div class="pill" aria-hidden="true"><svg width="20" height="20"><use href="#mark"/></svg><span><b>Quick Share</b><i>Live <span id="clock">0:00</span></i></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how" aria-labelledby="how-h">
+  <h2 id="how-h">The real app, start to finish</h2>
+  <div class="how-grid">
+    <ol class="chapters" id="chapters">
+      <li><button type="button" data-t="2.4" aria-current="true"><b>See the plan</b><span>A scale map shows your display after Prepare. Beside it is a short list of every change, and you can skip any of them.</span></button></li>
+      <li><button type="button" data-t="7.8"><b>Prepare</b><span>Other apps hide, the desktop is covered, and your window moves into place. Each change is written down first.</span></button></li>
+      <li><button type="button" data-t="10"><b>Present</b><span>A small control keeps the time. Switch windows, or pause to review what changed. If another app turns up on stage, you can hide it in one click.</span></button></li>
+      <li><button type="button" data-t="25.2"><b>Restore</b><span>Apps, positions and stacking order go back, and Clearstage checks each one.</span></button></li>
+    </ol>
+    <figure class="film">
+      <video id="film" playsinline muted preload="none" poster="assets/tour-poster.webp" width="1470" height="956" aria-label="Recording of Clearstage preparing, switching and restoring a workspace"><source src="assets/tour.mp4" type="video/mp4"></video>
+      <button type="button" class="play" id="play"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 1.6v12.8a.8.8 0 0 0 1.2.7l10.9-6.4a.8.8 0 0 0 0-1.4L2.2.9A.8.8 0 0 0 1 1.6z" fill="currentColor"/></svg><span>Watch the recording</span></button>
+      <figcaption>The real app on macOS 15.6, trimmed for length. The other apps are stand-ins made for this demo, and the Dock and menu bar icons were left out of the recording.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="scenes" id="scenes" aria-labelledby="sc-h">
+  <div class="scenes-head"><h2 id="sc-h">Save how you present as a scene</h2>
+  <p>A scene remembers how you like to present. Quick Share works from the first launch. Edit the others or make your own.</p></div>
+  <div class="scene-grid">
+    <div class="tabs" role="tablist" aria-label="Scenes">
+      <button role="tab" id="t0" aria-controls="panel" aria-selected="true">Quick Share</button>
+      <button role="tab" id="t1" aria-controls="panel" aria-selected="false" tabindex="-1">Product demo</button>
+      <button role="tab" id="t2" aria-controls="panel" aria-selected="false" tabindex="-1">Class</button>
+      <button role="tab" id="t3" aria-controls="panel" aria-selected="false" tabindex="-1">Recording</button>
+    </div>
+    <div class="scene-panel" id="panel" role="tabpanel" aria-labelledby="t0" data-scene="0">
+      <div class="mini" aria-hidden="true"><div class="mini-win"></div><div class="mini-note">Notes</div></div>
+      <dl id="facts"></dl>
+    </div>
+  </div>
+</section>
+
+<section class="checks" id="checks" aria-labelledby="ch-h">
+  <h2 id="ch-h">It tells you what it knows, and what it can’t</h2>
+  <div class="check-grid">
+    <div><h3>Checked before every share</h3>
+      <ul class="yes">
+        <li>Which apps are open and will be hidden</li>
+        <li>Whether your window is on this Space and free to move</li>
+        <li>Whether a second display is connected, and which one is the stage</li>
+        <li>Whether other windows of the same app will still show</li>
+        <li>Whether Zoom or Teams is running, so it is left alone</li>
+        <li>Whether you are low on battery</li>
+      </ul></div>
+    <div><h3>Can’t be seen from here</h3>
+      <ul class="no">
+        <li>The picture your meeting app is sending. Use its own preview for that.</li>
+        <li>Whether a Focus is on. macOS doesn’t tell other apps, so Clearstage links you to the setting.</li>
+        <li>Windows on your other Spaces.</li>
+      </ul></div>
+  </div>
+</section>
+
+<section class="meet" id="meetings" aria-labelledby="me-h">
+  <div class="meet-head"><h2 id="me-h">Works before the meeting app does</h2>
+  <p>Clearstage arranges your Mac. It doesn’t plug into the call, so the choice you make in the share menu still matters.</p></div>
+  <div class="table" role="region" aria-label="Meeting apps" tabindex="0">
+  <table>
+    <thead><tr><th scope="col">App</th><th scope="col">Sharing one window</th><th scope="col">Sharing the whole screen</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Zoom</th><td>Prepare, then pick your window. Zoom is never hidden.</td><td>Prepare, then pick the desktop. The menu bar and Dock still show.</td></tr>
+      <tr><th scope="row">Google Meet</th><td>If Meet is in another browser, choose Keep for that browser so it stays open beside you.</td><td>Give the call its own browser window and leave its tab in front. Clearstage spots it by title and leaves it alone.</td></tr>
+      <tr><th scope="row">Teams</th><td>Prepare, then pick your window. Teams is never hidden.</td><td>If you include computer sound, notification sounds are included too.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Tested so far: on-screen results on one Mac, macOS 15.6. Not yet tested inside a live Zoom, Meet or Teams call.</p>
+</section>
+
+<section class="privacy" id="privacy" aria-labelledby="pr-h">
+  <h2 id="pr-h">Two permissions, both optional</h2>
+  <div class="perm">
+    <div><h3>No permission</h3><p>Hides apps, covers the desktop, keeps the display awake, runs the timer and restores all of it.</p></div>
+    <div><h3>Accessibility</h3><p>Moves and sizes your window, minimises its siblings, and returns them. It doesn’t read what you type.</p></div>
+    <div><h3>Screen Recording</h3><p>Shows window titles and a local preview. Pictures stay in memory and are never saved.</p></div>
+  </div>
+  <p class="big">Clearstage has no account, no analytics and no network code. Scenes, notes and the restore record are files on your Mac.</p>
+  <div class="notes-truth"><h3>About speaker notes</h3><p>Notes open in a separate window. Apple says apps can no longer count on hiding a window from screen capture, so Clearstage doesn’t promise it. <strong>Share one window, or keep notes on another display,</strong> and they stay private. The notes window reminds you which applies.</p></div>
+</section>
+
+<section class="get" id="download" aria-labelledby="dl-h">
+  <div class="get-in">
+    <img src="assets/icon.webp" width="148" height="148" alt="Clearstage app icon" loading="lazy">
+    <div>
+      <h2 id="dl-h">Ready before the call starts</h2>
+      <p class="cta"><a class="btn light" href="https://github.com/trishsai/clearstage/releases/download/v0.1.0-alpha.1/Clearstage-0.1.0-alpha.1.zip">Download Alpha 1</a><span>2.1 MB for Apple silicon and Intel, macOS 14 or later</span></p>
+      <div class="gate"><h3>First launch takes one extra step</h3>
+        <p>This is an early build that Apple hasn’t notarised, so macOS will stop it the first time.</p>
+        <ol><li>Unzip it and move Clearstage to Applications.</li><li>Open it once and dismiss the warning.</li><li>In System Settings, go to Privacy &amp; Security and choose Open Anyway.</li></ol>
+        <p class="sum">SHA-256 <code>53f7546b9a7eedea0d41255eb2bbac4de4ae96f619494d7bdf2a98a41c0c1a1b</code></p>
+        <p class="sum"><a href="https://github.com/trishsai/clearstage/releases/tag/v0.1.0-alpha.1">Release notes and known limits</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="fq-h">
+  <h2 id="fq-h">Questions</h2>
+  <div class="qs">
+    <details><summary>What if Clearstage crashes while I’m presenting?</summary><p>Every change is saved to disk before it is made. If Clearstage stops, a small helper reopens it and offers to finish restoring. We test this by force-killing the app in the middle of a scene. After a restart of the Mac, it can only put back windows it can still find.</p></details>
+    <details><summary>Does it turn on Do Not Disturb?</summary><p>Not by itself. macOS has no public way for an app to switch Focus. You can make two shortcuts in Apple’s Shortcuts app, one that turns a Focus on and one that turns it off, and a scene will run them for you. Clearstage can’t tell whether a Focus was already on, so Restore always runs your off shortcut.</p></details>
+    <details><summary>Does it delete or move the files on my desktop?</summary><p>No. It places a plain backdrop over the desktop and under your windows. Your files and Finder settings aren’t touched.</p></details>
+    <details><summary>Will my apps close?</summary><p>No. They are hidden, the same as pressing Command-H, and keep running.</p></details>
+    <details><summary>What can’t it restore?</summary><p>An app you quit while presenting stays quit, and Clearstage says so. Full-screen windows and windows on other Spaces are left where they are.</p></details>
+    <details><summary>Is there a keyboard shortcut?</summary><p>Control-Option-Command-P prepares your current scene. The same keys with R restore.</p></details>
+  </div>
+</section>
+
+<section class="open" id="source" aria-labelledby="os-h">
+  <h2 id="os-h">Open source, start to end</h2>
+  <div><p>The app, this site and the tests are under the MIT licence. Read how Restore works, check that there is no network code, or build it yourself with one script.</p>
+  <p class="links"><a href="https://github.com/trishsai/clearstage">Source on GitHub</a><a href="https://github.com/trishsai/clearstage/issues">Report a problem</a></p></div>
+</section>
+</main>
+
+<footer><a class="brand" href="#"><svg width="22" height="22" aria-hidden="true"><use href="#mark"/></svg>Clearstage</a><p>Zoom, Google Meet and Microsoft Teams belong to their owners. Clearstage isn’t affiliated with them.</p></footer>
+<script src="site.js" defer></script>
+</body>
+</html>

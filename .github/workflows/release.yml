@@ -1,0 +1,35 @@
+name: Release
+
+# Pushing a tag such as v0.1.0-alpha.1 builds the app, records where it was built,
+# and leaves a draft release. A person checks the draft and publishes it.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  release:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Tag matches the build script
+        run: grep -q "^TAG=${GITHUB_REF_NAME#v}\b" app/scripts/build-app.sh
+      - run: swift test
+        working-directory: app
+      - run: app/scripts/build-app.sh release
+      - run: app/scripts/smoke-test.sh dist/Clearstage-*.zip
+      - uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: dist/*.zip
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          LABEL=$(sed -n 's/^LABEL="\([^"]*\)".*/\1/p' app/scripts/build-app.sh)
+          gh release create "$GITHUB_REF_NAME" dist/*.zip dist/*.sha256 --draft --prerelease --verify-tag \
+            --title "$LABEL" --notes-file "docs/releases/${GITHUB_REF_NAME#v}.md"

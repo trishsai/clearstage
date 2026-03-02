@@ -1,0 +1,23 @@
+# macOS and exFAT
+.DS_Store
+._*
+
+# Builds
+.build/
+.swiftpm/
+DerivedData/
+*.xcodeproj
+*.xcworkspace
+xcuserdata/
+/dist/
+
+# Local only
+.vercel
+.env*
+/notes/
+
+# Never commit signing material
+*.p12
+*.p8
+*.cer
+*.mobileprovision

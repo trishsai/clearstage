@@ -1,0 +1,41 @@
+name: Meeting test report
+description: You tried Clearstage in a real or test call
+labels: [meeting test]
+body:
+  - type: markdown
+    attributes:
+      value: Follow the [manual call script](https://github.com/trishsai/clearstage/blob/main/docs/VERIFICATION.md#manual-call-script). Use made-up content only. Failures are as useful as passes.
+  - type: dropdown
+    id: app
+    attributes:
+      label: Meeting app
+      options: [Zoom, Google Meet, Microsoft Teams, Webex, Other]
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: Meeting app and browser, macOS, Clearstage
+    validations:
+      required: true
+  - type: checkboxes
+    id: shared
+    attributes:
+      label: What did you share?
+      options:
+        - label: One window
+        - label: The whole screen
+  - type: textarea
+    id: seen
+    attributes:
+      label: What did the other person see?
+      description: The chosen window, other apps, desktop files, speaker notes, the Clearstage control, notifications
+    validations:
+      required: true
+  - type: textarea
+    id: restore
+    attributes:
+      label: Did Restore put everything back, and did the call stay connected?
+    validations:
+      required: true

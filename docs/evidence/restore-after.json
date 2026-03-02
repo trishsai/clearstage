@@ -1,0 +1,149 @@
+{
+  "apps" : [
+    {
+      "bundleID" : "app.clearstage.fixture.budget",
+      "isHidden" : false,
+      "name" : "Ledger",
+      "pid" : 28833
+    },
+    {
+      "bundleID" : "app.clearstage.fixture.notes",
+      "isHidden" : false,
+      "name" : "Jotter",
+      "pid" : 28849
+    },
+    {
+      "bundleID" : "app.clearstage.fixture.mail",
+      "isHidden" : false,
+      "name" : "Postbox",
+      "pid" : 28872
+    },
+    {
+      "bundleID" : "app.clearstage.fixture.roadmap",
+      "isHidden" : false,
+      "name" : "Planner",
+      "pid" : 28883
+    },
+    {
+      "bundleID" : "app.clearstage.fixture.chat",
+      "isHidden" : false,
+      "name" : "Banter",
+      "pid" : 29112
+    }
+  ],
+  "displays" : [
+    {
+      "frame" : [
+        [
+          0,
+          0
+        ],
+        [
+          1470,
+          956
+        ]
+      ],
+      "id" : 1,
+      "isMain" : true,
+      "name" : "Built-in Retina Display",
+      "visibleFrame" : [
+        [
+          0,
+          37
+        ],
+        [
+          1470,
+          919
+        ]
+      ]
+    }
+  ],
+  "frontmostPID" : 28883,
+  "windows" : [
+    {
+      "appName" : "Planner",
+      "bundleID" : "app.clearstage.fixture.roadmap",
+      "frame" : [
+        [
+          430,
+          214
+        ],
+        [
+          800,
+          530
+        ]
+      ],
+      "id" : 6949,
+      "pid" : 28883,
+      "title" : "First-half roadmap"
+    },
+    {
+      "appName" : "Postbox",
+      "bundleID" : "app.clearstage.fixture.mail",
+      "frame" : [
+        [
+          640,
+          70
+        ],
+        [
+          420,
+          380
+        ]
+      ],
+      "id" : 6948,
+      "pid" : 28872,
+      "title" : "Inbox"
+    },
+    {
+      "appName" : "Jotter",
+      "bundleID" : "app.clearstage.fixture.notes",
+      "frame" : [
+        [
+          96,
+          100
+        ],
+        [
+          330,
+          300
+        ]
+      ],
+      "id" : 6947,
+      "pid" : 28849,
+      "title" : "Don't forget"
+    },
+    {
+      "appName" : "Ledger",
+      "bundleID" : "app.clearstage.fixture.budget",
+      "frame" : [
+        [
+          150,
+          480
+        ],
+        [
+          520,
+          330
+        ]
+      ],
+      "id" : 6946,
+      "pid" : 28833,
+      "title" : "Household budget"
+    },
+    {
+      "appName" : "Banter",
+      "bundleID" : "app.clearstage.fixture.chat",
+      "frame" : [
+        [
+          1006,
+          372
+        ],
+        [
+          300,
+          400
+        ]
+      ],
+      "id" : 6995,
+      "pid" : 29112,
+      "title" : "Maya"
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "accessibility" : true,
+  "entries" : [
+    {
+      "change" : {
+        "hidApp" : {
+          "_0" : {
+            "bundleID" : "app.clearstage.fixture.mail",
+            "isHidden" : false,
+            "name" : "Postbox",
+            "pid" : 28872
+          }
+        }
+      },
+      "date" : "2026-12-25T09:36:49Z",
+      "id" : "C9B10B83-4D74-442F-9F29-C266794D5AAC",
+      "state" : {
+        "restored" : {
+
+        }
+      }
+    },
+    {
+      "change" : {
+        "hidApp" : {
+          "_0" : {
+            "bundleID" : "app.clearstage.fixture.notes",
+            "isHidden" : false,
+            "name" : "Jotter",
+            "pid" : 28849
+          }
+        }
+      },
+      "date" : "2026-12-25T09:36:49Z",
+      "id" : "C5704345-B924-4930-89D8-442D883B634F",
+      "state" : {
+        "restored" : {
+
+        }
+      }
+    },
+    {
+      "change" : {
+        "hidApp" : {
+          "_0" : {
+            "bundleID" : "app.clearstage.fixture.budget",
+            "isHidden" : false,
+            "name" : "Ledger",
+            "pid" : 28833
+          }
+        }
+      },
+      "date" : "2026-12-25T09:36:49Z",
+      "id" : "E1CBC321-086A-41CB-A7FD-4FED88D85697",
+      "state" : {
+        "restored" : {
+
+        }
+      }
+    },
+    {
+      "change" : {
+        "movedWindow" : {
+          "_0" : {
+            "appName" : "Planner",
+            "bundleID" : "app.clearstage.fixture.roadmap",
+            "pid" : 28883,
+            "title" : "First-half roadmap",
+            "windowID" : 6949
+          },
+          "from" : [
+            [
+              430,
+              214
+            ],
+            [
+              800,
+              530
+            ]
+          ],
+          "to" : [
+            [
+              133,
+              120
+            ],
+            [
+              1205,
+              754
+            ]
+          ]
+        }
+      },
+      "date" : "2026-12-25T09:36:49Z",
+      "id" : "D3209EC3-BC59-4C72-8328-DC7DC1ADEEC7",
+      "state" : {
+        "restored" : {
+
+        }
+      }
+    },
+    {
+      "change" : {
+        "coveredDesktop" : {
+
+        }
+      },
+      "date" : "2026-12-25T09:36:49Z",
+      "id" : "6AE47BB5-1E0C-4B3C-B6B4-A9609935C168",
+      "state" : {
+        "restored" : {
+
+        }
+      }
+    },
+    {
+      "change" : {
+        "keptAwake" : {
+
+        }
+      },
+      "date" : "2026-12-25T09:36:49Z",
+      "id" : "D2325548-A9D3-45D9-A836-9099E85582FE",
+      "state" : {
+        "restored" : {
+
+        }
+      }
+    },
+    {
+      "change" : {
+        "showedApp" : {
+          "_0" : {
+            "bundleID" : "app.clearstage.fixture.budget",
+            "isHidden" : true,
+            "name" : "Ledger",
+            "pid" : 28833
+          }
+        }
+      },
+      "date" : "2026-12-25T09:36:50Z",
+      "id" : "C1CA43FA-CCA6-4CD3-B091-601F17AA14D2",
+      "state" : {
+        "restored" : {
+
+        }
+      }
+    },
+    {
+      "change" : {
+        "movedWindow" : {
+          "_0" : {
+            "appName" : "Ledger",
+            "bundleID" : "app.clearstage.fixture.budget",
+            "pid" : 28833,
+            "title" : "Household budget",
+            "windowID" : 6946
+          },
+          "from" : [
+            [
+              150,
+              480
+            ],
+            [
+              520,
+              330
+            ]
+          ],
+          "to" : [
+            [
+              133,
+              120
+            ],
+            [
+              1205,
+              754
+            ]
+          ]
+        }
+      },
+      "date" : "2026-12-25T09:36:50Z",
+      "id" : "D9913AD5-CC63-4571-9C9A-319843286BD9",
+      "state" : {
+        "restored" : {
+
+        }
+      }
+    },
+    {
+      "change" : {
+        "hidApp" : {
+          "_0" : {
+            "bundleID" : "app.clearstage.fixture.roadmap",
+            "isHidden" : false,
+            "name" : "Planner",
+            "pid" : 28883
+          }
+        }
+      },
+      "date" : "2026-12-25T09:36:50Z",
+      "id" : "5272F791-38CA-4B26-A119-668CE24F3E53",
+      "state" : {
+        "restored" : {
+
+        }
+      }
+    },
+    {
+      "change" : {
+        "hidApp" : {
+          "_0" : {
+            "bundleID" : "app.clearstage.fixture.chat",
+            "isHidden" : false,
+            "name" : "Banter",
+            "pid" : 29112
+          }
+        }
+      },
+      "date" : "2026-12-25T09:36:55Z",
+      "id" : "4EDF0E32-E725-48B1-AEAF-CBE6D57630E1",
+      "state" : {
+        "restored" : {
+
+        }
+      }
+    }
+  ],
+  "framesMatch" : true,
+  "frontAppMatches" : true,
+  "hiddenStateMatches" : true,
+  "notesProbe" : "excluded",
+  "orderRestored" : true,
+  "prepareSeconds" : 0.4524780511856079,
+  "reportComplete" : true,
+  "restoreSeconds" : 2.6472699642181396,
+  "screenRecording" : true,
+  "stackingMatches" : false
+}
