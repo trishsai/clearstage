@@ -124,27 +124,40 @@ struct Desktop: View {
     var body: some View {
         ZStack(alignment: .topTrailing) {
             LinearGradient(colors: [rgb(0x8FA9B8), rgb(0xC9C3AE), rgb(0x9A8F6F)], startPoint: .top, endPoint: .bottom)
-            Canvas { c, s in
-                for (i, col) in [0x7E9486, 0x64806F, 0x486657].enumerated() {
-                    var p = Path(); let base = s.height * (0.55 + 0.15 * Double(i)); p.move(to: CGPoint(x: 0, y: s.height))
-                    for x in stride(from: 0.0, through: s.width + 12, by: 12) {
-                        p.addLine(to: CGPoint(x: x, y: base + sin(x / (230 - Double(i) * 40) + Double(i) * 2) * 46 + sin(x / 90 + Double(i)) * 12))
-                    }
-                    p.addLine(to: CGPoint(x: s.width, y: s.height)); c.fill(p, with: .color(rgb(UInt32(col))))
-                }
-            }
+            hills
             HStack(alignment: .top, spacing: 26) {
                 ForEach([Array(files[7...]), Array(files[0..<7])], id: \.self) { col in
-                    VStack(spacing: 22) { ForEach(col, id: \.self) { f in
-                        VStack(spacing: 5) {
-                            RoundedRectangle(cornerRadius: f.contains("folder") || f == "taxes" ? 8 : 3).fill(f.contains("folder") || f == "taxes" ? rgb(0x79B4E0) : .white)
-                                .frame(width: f.contains("Screenshot") || f.contains("IMG") ? 58 : 42, height: f.contains("folder") || f == "taxes" ? 40 : 46)
-                                .shadow(color: .black.opacity(0.25), radius: 2, y: 1)
-                            Text(f).font(.system(size: 12, weight: .medium)).foregroundStyle(.white).shadow(color: .black.opacity(0.6), radius: 2, y: 1)
-                        }.frame(width: 104) } }
+                    VStack(spacing: 22) { ForEach(col, id: \.self) { icon($0) } }
                 }
             }.padding(.top, 52).padding(.trailing, 20)
         }
+    }
+    // Separate pieces with stated types: as one expression this was too slow to type-check on Intel.
+    private var hills: some View {
+        Canvas { c, s in
+            let colors: [UInt32] = [0x7E9486, 0x64806F, 0x486657]
+            for (n, color) in colors.enumerated() {
+                let i = Double(n)
+                let base: Double = s.height * (0.55 + 0.15 * i)
+                var p = Path(); p.move(to: CGPoint(x: 0, y: s.height))
+                for x: Double in stride(from: 0.0, through: s.width + 12, by: 12) {
+                    let long: Double = sin(x / (230 - i * 40) + i * 2) * 46
+                    let short: Double = sin(x / 90 + i) * 12
+                    p.addLine(to: CGPoint(x: x, y: base + long + short))
+                }
+                p.addLine(to: CGPoint(x: s.width, y: s.height)); c.fill(p, with: .color(rgb(color)))
+            }
+        }
+    }
+    private func icon(_ name: String) -> some View {
+        let folder: Bool = name.contains("folder") || name == "taxes"
+        let picture: Bool = name.contains("Screenshot") || name.contains("IMG")
+        return VStack(spacing: 5) {
+            RoundedRectangle(cornerRadius: folder ? 8 : 3).fill(folder ? rgb(0x79B4E0) : Color.white)
+                .frame(width: picture ? 58 : 42, height: folder ? 40 : 46)
+                .shadow(color: .black.opacity(0.25), radius: 2, y: 1)
+            Text(name).font(.system(size: 12, weight: .medium)).foregroundStyle(.white).shadow(color: .black.opacity(0.6), radius: 2, y: 1)
+        }.frame(width: 104)
     }
 }
 
