@@ -14,6 +14,15 @@ Measured on 25 December 2026 on macOS 15.6.1, Apple silicon, one built-in displa
 | Restore reaches a window on another Space | The same stuck session, after the fix; regression tests added | Restored completely | Other Space arrangements |
 | Release build is universal, ad hoc signed, without lab code or network symbols | Inspection of the built app | Confirmed. Gatekeeper rejects it, so first launch needs Open Anyway | The Open Anyway steps themselves, Developer ID signing, notarisation |
 
+### On GitHub's machines
+
+[Every push](https://github.com/trishsai/clearstage/actions/workflows/checks.yml) builds the universal app, then runs these on macOS 15 (Apple silicon), macOS 15 (Intel) and macOS 26 (Apple silicon):
+
+- the unit tests, which use a fake Mac and touch no windows
+- `app/scripts/smoke-test.sh`, which checks the release's signature, architectures and version, looks for network code, and checks that the app opens and stays open for 8 seconds
+
+This shows that Clearstage builds and starts there. It does not show that Prepare and Restore work there, because no windows are arranged.
+
 ### Bug found by the crash test
 
 With a full-screen app in front, the moved window was on another Space, could not be reached and was reported as failed. Clearstage now activates that window's app to reach its Space first. The same stuck session was then restored completely.
@@ -27,8 +36,8 @@ With a full-screen app in front, the moved window was on another Space, could no
 - Any live Zoom, Google Meet or Teams call or test meeting.
 - A second display.
 - A restart mid-scene.
-- Intel hardware.
-- macOS 14, or macOS 26 and later.
+- Presenting on Intel hardware or on macOS 26. It has only been launched there.
+- Any use of macOS 14, or macOS 27 and later.
 - Real Focus shortcuts.
 - The ⌃⌥⌘ shortcuts pressed by hand.
 - Third-party apps that refuse resizing.
