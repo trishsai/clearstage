@@ -104,17 +104,7 @@ Edit these or make your own. A scene can also run two shortcuts you make in Appl
 
 ## How it works
 
-```mermaid
-flowchart LR
-  A[Preflight<br>read the workspace,<br>build a plan] --> B[Write the intention<br>to disk]
-  B --> C[Make the change]
-  C --> D[Read it back<br>from macOS]
-  D -->|next change| B
-  D --> E[Live]
-  E --> F[Restore<br>newest first,<br>check each one]
-  E -. Clearstage is killed .-> G[Helper reopens it]
-  G --> F
-```
+<img src="docs/images/how-it-works.svg" alt="Preflight makes a plan. For every change, Clearstage writes it to disk, makes it, then checks it with macOS. Restore undoes the changes, newest first. If Clearstage is killed, a helper reopens it so Restore can run." width="100%">
 
 The app is Swift, SwiftUI and AppKit, with no third-party packages. `ClearstageKit` holds everything that touches your workspace and has no interface. It reaches macOS through one protocol, so the tests can swap in a fake Mac.
 
